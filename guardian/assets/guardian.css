@@ -1270,77 +1270,96 @@ body:not(.parent-quest-detail) .iconbox img {
   }
 }
 
-/* Guardian article reading rhythm — 2026-12-03 */
-.parent-quest-detail .long-copy-text h3 {
-  margin: 40px 0 15px;
-  color: var(--text);
-  font-size: clamp(21px, 2.2vw, 25px);
-  font-weight: 800;
-  line-height: 1.28;
+/* Guardian editorial reading rhythm — 2026-12-03 (v2) */
+/* Scoped to Guardian's article layout; stronger rules defeat global margin resets. */
+body.parent-quest-detail .long-copy-text > h3 {
+  margin: 48px 0 18px !important;
+  color: var(--text) !important;
+  font-size: clamp(22px, 2.2vw, 26px) !important;
+  font-weight: 800 !important;
+  line-height: 1.3 !important;
   letter-spacing: -0.025em;
 }
 
-.parent-quest-detail .long-copy-text h4 {
-  margin: 30px 0 12px;
-  color: var(--text);
-  font-size: 19px;
-  line-height: 1.35;
+body.parent-quest-detail .long-copy-text > h4 {
+  margin: 36px 0 15px !important;
+  color: var(--text) !important;
+  font-size: 19px !important;
+  line-height: 1.35 !important;
 }
 
-.parent-quest-detail .long-copy-text > h3:first-child,
-.parent-quest-detail .long-copy-text > h4:first-child {
-  margin-top: 0;
+body.parent-quest-detail .long-copy-text > h3:first-child,
+body.parent-quest-detail .long-copy-text > h4:first-child {
+  margin-top: 0 !important;
 }
 
-.parent-quest-detail .long-copy-text ul,
-.parent-quest-detail .long-copy-text ol {
-  margin: 18px 0 28px;
-  padding-left: 1.5rem;
+body.parent-quest-detail .long-copy-text > p {
+  margin: 0 0 24px !important;
+  color: var(--muted) !important;
+  font-size: 17px !important;
+  line-height: 1.88 !important;
+}
+
+body.parent-quest-detail .long-copy-text > p + p {
+  margin-top: 0 !important;
+}
+
+body.parent-quest-detail .long-copy-text > ul,
+body.parent-quest-detail .long-copy-text > ol {
+  margin: 20px 0 36px !important;
+  padding-left: 1.7rem !important;
   color: var(--muted);
   font-size: 17px;
   line-height: 1.82;
 }
 
-.parent-quest-detail .long-copy-text li {
-  padding-left: 0.25rem;
+body.parent-quest-detail .long-copy-text > ul li,
+body.parent-quest-detail .long-copy-text > ol li {
+  padding-left: 0.2rem;
+  line-height: 1.82;
 }
 
-.parent-quest-detail .long-copy-text li + li {
-  margin-top: 12px;
+body.parent-quest-detail .long-copy-text li + li {
+  margin-top: 16px !important;
 }
 
-.parent-quest-detail .long-copy-text li::marker {
+body.parent-quest-detail .long-copy-text li::marker {
   color: var(--gold);
 }
 
-.parent-quest-detail .long-copy-text li strong {
+body.parent-quest-detail .long-copy-text li strong {
   color: var(--text);
 }
 
-.parent-quest-detail .long-copy-text ul + p,
-.parent-quest-detail .long-copy-text ol + p {
-  margin-top: 22px;
-}
-
-.parent-quest-detail .long-copy-text a:not(.btn) {
+body.parent-quest-detail .long-copy-text a:not(.btn) {
   text-decoration: underline;
   text-decoration-color: rgba(201, 166, 70, 0.55);
   text-underline-offset: 3px;
 }
 
 @media (max-width: 760px) {
-  .parent-quest-detail .long-copy-text h3 {
-    margin-top: 32px;
-    font-size: 21px;
+  body.parent-quest-detail .long-copy-text > h3 {
+    margin: 38px 0 16px !important;
+    font-size: 22px !important;
   }
 
-  .parent-quest-detail .long-copy-text ul,
-  .parent-quest-detail .long-copy-text ol {
-    padding-left: 1.35rem;
+  body.parent-quest-detail .long-copy-text > h4 {
+    margin-top: 30px !important;
+  }
+
+  body.parent-quest-detail .long-copy-text > p {
+    font-size: 16px !important;
+    line-height: 1.8 !important;
+    margin-bottom: 22px !important;
+  }
+
+  body.parent-quest-detail .long-copy-text > ul,
+  body.parent-quest-detail .long-copy-text > ol {
+    padding-left: 1.5rem !important;
     font-size: 16px;
   }
 
-  .parent-quest-detail .long-copy-text li + li {
-    margin-top: 10px;
+  body.parent-quest-detail .long-copy-text li + li {
+    margin-top: 13px !important;
   }
 }

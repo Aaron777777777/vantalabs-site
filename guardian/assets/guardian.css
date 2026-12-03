@@ -1269,3 +1269,78 @@ body:not(.parent-quest-detail) .iconbox img {
     gap: 30px !important;
   }
 }
+
+/* Guardian article reading rhythm — 2026-12-03 */
+.parent-quest-detail .long-copy-text h3 {
+  margin: 40px 0 15px;
+  color: var(--text);
+  font-size: clamp(21px, 2.2vw, 25px);
+  font-weight: 800;
+  line-height: 1.28;
+  letter-spacing: -0.025em;
+}
+
+.parent-quest-detail .long-copy-text h4 {
+  margin: 30px 0 12px;
+  color: var(--text);
+  font-size: 19px;
+  line-height: 1.35;
+}
+
+.parent-quest-detail .long-copy-text > h3:first-child,
+.parent-quest-detail .long-copy-text > h4:first-child {
+  margin-top: 0;
+}
+
+.parent-quest-detail .long-copy-text ul,
+.parent-quest-detail .long-copy-text ol {
+  margin: 18px 0 28px;
+  padding-left: 1.5rem;
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 1.82;
+}
+
+.parent-quest-detail .long-copy-text li {
+  padding-left: 0.25rem;
+}
+
+.parent-quest-detail .long-copy-text li + li {
+  margin-top: 12px;
+}
+
+.parent-quest-detail .long-copy-text li::marker {
+  color: var(--gold);
+}
+
+.parent-quest-detail .long-copy-text li strong {
+  color: var(--text);
+}
+
+.parent-quest-detail .long-copy-text ul + p,
+.parent-quest-detail .long-copy-text ol + p {
+  margin-top: 22px;
+}
+
+.parent-quest-detail .long-copy-text a:not(.btn) {
+  text-decoration: underline;
+  text-decoration-color: rgba(201, 166, 70, 0.55);
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 760px) {
+  .parent-quest-detail .long-copy-text h3 {
+    margin-top: 32px;
+    font-size: 21px;
+  }
+
+  .parent-quest-detail .long-copy-text ul,
+  .parent-quest-detail .long-copy-text ol {
+    padding-left: 1.35rem;
+    font-size: 16px;
+  }
+
+  .parent-quest-detail .long-copy-text li + li {
+    margin-top: 10px;
+  }
+}

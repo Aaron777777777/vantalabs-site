@@ -27,7 +27,7 @@ document.addEventListener("DOMContentLoaded", () => {
 /*
  * Optional GA4 measurement for Guardian pages and the Vanta Labs homepage.
  * No Google tag is loaded before an affirmative analytics choice.
- * The visitor can reject analytics and reopen preferences from the footer.
+ * The visitor can reject analytics and reopen preferences from the privacy page.
  */
 (function () {
   "use strict";
@@ -36,6 +36,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const STORAGE_KEY = "vantalabs_analytics_choice_v1";
   const CHOICE_LIFETIME_MS = 180 * 24 * 60 * 60 * 1000;
   let analyticsEnabled = false;
+  const preferencesOnly = () => Boolean(document.querySelector("[data-analytics-preferences]"));
 
   function readChoice() {
     try {
@@ -103,16 +104,17 @@ document.addEventListener("DOMContentLoaded", () => {
     if (banner) banner.remove();
 
     if (value === "allow") {
-      loadAnalytics();
-    } else if (analyticsEnabled) {
-      // Stop any loaded tracker immediately; reload without the Google tag.
+      if (!preferencesOnly()) loadAnalytics();
+    } else {
+      // Clear existing analytics cookies even on the privacy page.
       window["ga-disable-" + MEASUREMENT_ID] = true;
       if (typeof window.gtag === "function") {
         window.gtag("consent", "update", { analytics_storage: "denied" });
       }
       clearAnalyticsCookies();
-      window.location.reload();
+      if (analyticsEnabled) window.location.reload();
     }
+    updateChoiceStatus(value);
   }
 
   function showPreferences() {
@@ -163,34 +165,30 @@ document.addEventListener("DOMContentLoaded", () => {
     document.body.appendChild(banner);
   }
 
-  function addSettingsLink() {
-    const footer = document.querySelector("footer");
-    if (!footer) return;
-    const target =
-      footer.querySelector("div > span:last-child") ||
-      footer.querySelector(":scope > span:last-child") ||
-      footer;
-    const link = document.createElement("a");
-    link.href = "#analytics-preferences";
-    link.textContent = "Cookie settings";
-    link.style.textDecoration = "underline";
-    link.style.cursor = "pointer";
-    link.addEventListener("click", (event) => {
-      event.preventDefault();
-      showPreferences();
-    });
-    target.appendChild(document.createTextNode(" · "));
-    target.appendChild(link);
+  function updateChoiceStatus(value) {
+    const status = document.querySelector("[data-analytics-status]");
+    if (!status) return;
+    status.textContent = value === "allow"
+      ? "Analytics accepted."
+      : value === "reject"
+        ? "Analytics rejected."
+        : "Analytics is off until you choose to accept it.";
   }
 
   function initAnalytics() {
-    addSettingsLink();
+    const preferences = document.querySelector("[data-analytics-preferences]");
+    if (preferences) {
+      preferences.addEventListener("click", showPreferences);
+      updateChoiceStatus(readChoice());
+      // Do not load the Google tag on the privacy page.
+      return;
+    }
     const choice = readChoice();
     if (choice === "allow") {
       loadAnalytics();
     }
     // Unset or expired choices leave analytics off. Preferences only open
-    // when the visitor deliberately selects Cookie settings in the footer.
+    // when the visitor deliberately opens preferences on the privacy page.
 
     // Enhanced Measurement also counts outbound clicks. This custom event
     // makes Guardian Android and iOS store-button clicks easy to distinguish.

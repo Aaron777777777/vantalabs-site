@@ -188,9 +188,9 @@ document.addEventListener("DOMContentLoaded", () => {
     const choice = readChoice();
     if (choice === "allow") {
       loadAnalytics();
-    } else if (choice === null) {
-      showPreferences();
     }
+    // Unset or expired choices leave analytics off. Preferences only open
+    // when the visitor deliberately selects Cookie settings in the footer.
 
     // Enhanced Measurement also counts outbound clicks. This custom event
     // makes Guardian Android and iOS store-button clicks easy to distinguish.
